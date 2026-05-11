@@ -279,8 +279,10 @@ double ComputeATRStopDistance()
    int handle = iATR(_Symbol, InpATRTimeframe, InpATRPeriod);
    if(handle == INVALID_HANDLE) return 0;
    double buf[];
-   if(CopyBuffer(handle, 0, 0, 1, buf) <= 0) return 0;
-   return buf[0] * InpATRMultSL;
+   if(CopyBuffer(handle, 0, 0, 1, buf) <= 0) { IndicatorRelease(handle); return 0; }
+   double dist = buf[0] * InpATRMultSL;
+   IndicatorRelease(handle);
+   return dist;
 }
 
 //==================================================================
